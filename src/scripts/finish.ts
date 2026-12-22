@@ -42,8 +42,17 @@ export function finish(calm: boolean, stage: HTMLElement) {
     at(2050, () => { root.classList.remove('sheeted', 'press'); });
     at(2300, () => root.classList.add('done'));
   }
+  const marks = [...root.querySelectorAll<HTMLElement>('[data-paid]')], count = root.querySelector<HTMLElement>('#paid-count')!;
+  /** 급여를 앞에서부터 n명까지 지급한 모습. 스크롤을 되돌리면 지급 전으로 돌아간다. */
+  function paid(n: number) {
+    marks.forEach((el, i) => el.classList.toggle('on', i < n));
+    count.classList.toggle('full', n === marks.length);
+    count.querySelector('b')!.textContent = String(n);
+    root.classList.toggle('all-paid', n === marks.length);
+  }
   return {
     show,
+    paid,
     /** 장면이 다가오면 그림을 미리 받는다. */
     warm: () => boxes.forEach((box) => film(box).catch(() => forget(box))),
     leave: () => { timers.forEach(clearTimeout); art(null); },

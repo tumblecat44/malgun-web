@@ -70,7 +70,11 @@ const rows = [
           </div>
         </div>
       </div>
-      <div class="s" data-pay="roll"><img src={payroll.src} alt="맑은예약 12월 기사 급여 화면" width="660" height="1434" loading="lazy" /></div>
+      <div class="s" data-pay="roll"><img src={payroll.src} alt="맑은예약 12월 기사 급여 화면" width="660" height="1434" loading="lazy" />
+        <span class="paid-count" id="paid-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.500l2.700 2.700L16 9.500" /></svg>지급 <b>0</b>/4</span>
+        {[0, 1, 2, 3].map((i) => <span class="paid" style={`--i:${i}`} data-paid><b>지급함</b></span>)}
+        <span class="toast">김맑은님 지급 완료로 표시했어요.</span>
+      </div>
     </div>
 
     <span class="clock" aria-hidden="true">9:41</span><span class="island"></span><span class="home"></span>

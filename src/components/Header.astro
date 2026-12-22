@@ -1,0 +1,15 @@
+---
+/** 상단 바. 첫 화면에서는 장면 위에 떠 있고, 나머지 페이지(page)에서는 흰 바에 지금 페이지를 표시한다. */
+import Ask from './Ask.astro';
+import icon from '../assets/icon.webp';
+import { menu } from '../site';
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const page = here !== '/';
+---
+<header id="header" class:list={{ page, cta: page }}>
+  <div class="wrap">
+    <a class="logo" href="/"><img src={icon.src} alt="" width="36" height="36" />맑은예약</a>
+    <nav aria-label="메뉴">{menu.map((item) => <a href={item.href} aria-current={item.href === here ? 'page' : undefined}><span class="pc">{item.long}</span><span class="mo">{item.name}</span></a>)}</nav>
+    <Ask small />
+  </div>
+</header>

@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import { site } from '../site';
+---
+<Site title="개발 회사 | 맑은예약" description="맑은예약을 만들고 운영하는 바이브 제이슨의 사업자 정보와 연락처입니다.">
+  <section class="wrap sheet-page">
+    <h1>{site.company}</h1>
+    <p>맑은예약을 만들고 운영하는 회사입니다.</p>
+    <dl>
+      <dt>대표</dt><dd>{site.owner}</dd>
+      <dt>사업자등록번호</dt><dd>{site.businessNumber}</dd>
+      <dt>주소</dt><dd>{site.address}</dd>
+      <dt>연락처</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+    </dl>
+  </section>
+</Site>

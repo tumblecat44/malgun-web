@@ -43,7 +43,7 @@ function reach(question: string) {
     ['메일 보내기', `mailto:${email}?subject=${encodeURIComponent('맑은예약 도입 문의')}&body=${body}`],
   ];
   if (matchMedia('(pointer:fine)').matches) ways.reverse();  // PC는 문자를 못 보내는 경우가 많다
-  if (chatUrl) ways.unshift(['카톡으로 문의', chatUrl]);
+  if (chatUrl) ways.unshift(['오픈채팅 1:1로 편하게 물어보기', chatUrl]);
   else if (kakaoId) box.append(copyId(kakaoId));
   for (const [label, href] of ways) {
     const link = document.createElement('a');

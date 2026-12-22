@@ -1,0 +1,17 @@
+---
+import Site from '../layouts/Site.astro';
+import { features } from '../site';
+---
+<Site title="지원하는 기능 | 맑은예약" description="예약과 일정, 고객 알림톡, 매출과 급여, 기사 관리까지 맑은예약이 출장 청소 업체 대신 챙기는 일을 소개합니다.">
+  <section class="wrap sheet-page">
+    <h1>사장님이 챙기던 일,<br />앱이 대신 챙겨요</h1>
+    <div class="grid">
+      {features.map((item) => (
+        <article><small>{item.name}</small><h2>{item.title}</h2><ul>{item.points.map((point) => <li>{point}</li>)}</ul><div class="pic" data-show={item.art} data-art={item.art}></div></article>
+      ))}
+    </div>
+  </section>
+</Site>
+<script>
+  import '../scripts/features';
+</script>

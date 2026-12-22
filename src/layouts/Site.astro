@@ -1,0 +1,42 @@
+---
+/** 첫 화면과 메뉴 페이지가 함께 쓰는 틀: 상단 바, 마무리, 바닥글, 문의 채팅 */
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Ask from '../components/Ask.astro';
+import Chat from '../components/Chat.astro';
+import { site, menu } from '../site';
+interface Props { title?: string; description?: string }
+const { title, description } = Astro.props;
+---
+<Base title={title} description={description}>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="kakao" viewBox="0 0 24 24"><path d="M12 3C6.500 3 2 6.500 2 10.800c0 2.800 1.900 5.200 4.700 6.600l-1.100 3.800c-.1.4.3.7.7.5l4.500-3c.4 0 .8.1 1.200.1 5.500 0 10-3.500 10-7.800S17.500 3 12 3z" /></symbol>
+    <symbol id="shine" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z" /></symbol>
+  </svg>
+
+  <Header />
+
+  <main id="top">
+    <slot />
+
+    <section class="final">
+      <div class="wrap">
+        <h2>이제 맑은예약으로<br />편하게 일하세요</h2>
+        <Ask />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      {menu.map((item) => <a href={item.href}>{item.long}</a>)}<br />
+      <a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/delete-account/">계정 삭제 요청</a>
+      <p>{site.company} · 대표 {site.owner} · 사업자등록번호 {site.businessNumber}<br />{site.address}<br />{site.phone} · {site.email}</p>
+    </div>
+  </footer>
+
+  <Chat />
+  <script>
+    import '../scripts/chat';
+  </script>
+</Base>

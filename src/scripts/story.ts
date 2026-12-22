@@ -9,9 +9,9 @@ const narrow = matchMedia('(max-width:860px)');
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /** 스크롤 위치표. 단위는 화면 높이다. */
-const TALK = 1, TALK_STEP = 0.6, FLOW = 4, FLOW_END = 5.2, PAY = [5.15, 5.65, 6.15, 7], ROUND = 7.5, ROUND_END = 7.9;
+const TALK = 1, TALK_STEP = 0.6, FLOW = 4, FLOW_END = 5.2, PAY = [5.15, 5.65, 6.15, 7], PAID = [7.35, 7.5, 7.65, 7.8], PAID_END = 7.95, ROUND = 8.1, ROUND_END = 8.5;
 
-const WHO = 44;  // 폰 화면에서 폰 위 이름표가 차지하는 높이. global.css의 .who와 같다.
+const WHO = 48;  // 폰 화면에서 폰 위 이름표가 차지하는 높이. global.css의 .who와 같다.
 
 const story = $('#story'), stage = $('#stage'), header = $('#header');
 const phoneAt = $('#phone-at'), phone = $('#phone');
@@ -21,9 +21,9 @@ const prev = $<HTMLButtonElement>('#prev'), next = $<HTMLButtonElement>('#next')
 const cases = [...document.querySelectorAll<HTMLElement>('.cases [data-case]')];
 const beats = [...document.querySelectorAll<HTMLElement>('[data-beat][aria-current]')];
 
-/** 이전·다음 버튼이 서는 자리. 첫 화면 → 알림톡 다섯 → 정산 넷 → 지원하는 기능 */
-const stops = [0, ...cases.map((_, i) => TALK + (i + 0.35) * TALK_STEP), ...PAY.map((at) => at + 0.15)];
-const stop = () => (act === 'talk' ? 1 + Math.max(0, caseAt) : act === 'pay' ? 1 + cases.length + Math.max(0, beatAt) : 0);
+/** 이전·다음 버튼이 서는 자리. 첫 화면 → 알림톡 다섯 → 정산 넷 → 지급 완료 → 마무리 */
+const stops = [0, ...cases.map((_, i) => TALK + (i + 0.35) * TALK_STEP), ...PAY.map((at) => at + 0.15), PAID_END];
+const stop = () => (act === 'talk' ? 1 + Math.max(0, caseAt) : act === 'pay' ? 1 + cases.length + Math.max(0, beatAt) + (paidAt === PAID.length ? 1 : 0) : 0);
 
 const intro = hero(calm);
 const chat = talk(calm, stage), work = finish(calm, stage);
@@ -32,7 +32,7 @@ let W = 0, H = 0, top = 0, bottom = 0, bar = 0, tall = false, x0 = 0, y0 = 0, sh
 // 폰에서만 쓴다. see는 주소창을 뺀, 지금 실제로 보이는 높이이고 seen이 부드럽게 따라간다.
 let base = 1, first = 1, talkEnd = 0, payHigh = 0, see = 0, seen = 0;
 let p = 0, v = 0, target = 0, last = 0, running = false, drawn = '';
-let act = '', caseAt = -1, beatAt = -1;
+let act = '', caseAt = -1, beatAt = -1, paidAt = -1;
 
 const visible = () => (tall ? clamp(innerHeight, Math.min(560, H), H) : H);
 
@@ -116,10 +116,12 @@ function render() {
       beats.forEach((el, n) => el.classList.toggle('passed', n < i));
       work.show(i);
     }
+    const n = PAID.filter((start) => y >= start).length;
+    if (n !== paidAt) { paidAt = n; work.paid(n); }
   }
   const i = stop();
   prev.disabled = i === 0;
-  next.setAttribute('aria-label', i === stops.length - 1 ? '지원하는 기능 보기' : '다음 장면');
+  next.setAttribute('aria-label', i === stops.length - 1 ? '마무리로 가기' : '다음 장면');
   header.classList.toggle('light', p > 0.72);
   header.classList.toggle('cta', s > 0.35);
   header.classList.toggle('solid', now > bottom - H + 4);
@@ -156,7 +158,7 @@ function step(by: number) {
   goal = clamp((goal < 0 ? stop() : goal) + by, 0, stops.length);
   clearTimeout(settled);
   settled = window.setTimeout(() => (goal = -1), 900);
-  if (goal === stops.length) $('#features').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  if (goal === stops.length) $('.final').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   else jump(stops[goal]);
 }
 prev.onclick = () => step(-1);
@@ -173,15 +175,15 @@ render();
 story.classList.add('live');
 addEventListener('scroll', wake, { passive: true });
 // 폰 브라우저의 주소창이 접히고 펴질 때
-addEventListener('resize', () => { see = visible(); wake(); });
+addEventListener('resize', () => { measure(); wake(); });
 // 다른 도입 버튼이 보이는 동안에는 상단 바에 메뉴를 둔다
 const asks = new Set<Element>();
 const near = new IntersectionObserver((list) => {
   list.forEach(({ target, isIntersecting }) => (isIntersecting ? asks.add(target) : asks.delete(target)));
   header.classList.toggle('near', asks.size > 0);
 });
-document.querySelectorAll('.more [data-ask], .final [data-ask]').forEach((el) => near.observe(el));
+document.querySelectorAll('.final [data-ask]').forEach((el) => near.observe(el));
 new ResizeObserver(() => { measure(); wake(); }).observe(stage);
 // 뒤 장면의 앱 화면을 미리 풀어 두어 처음 나타날 때 끊기지 않게 한다
 addEventListener('load', () => setTimeout(() => phone.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; img.decode().catch(() => {}); }), 600), { once: true });
-document.fonts.ready.then(() => chat.layout());
+document.fonts.ready.then(() => { measure(); wake(); });
