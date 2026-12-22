@@ -4,7 +4,7 @@ import Phone from '../components/Phone.astro';
 import Ask from '../components/Ask.astro';
 import Chat from '../components/Chat.astro';
 import icon from '../assets/icon.webp';
-import { site, steps, talks, pays, sample, features } from '../site';
+import { site, steps, talks, pays, sample, features, asks } from '../site';
 
 const shines = [
   'width:30px;left:47%;top:16%;fill:#B7C6FF', 'width:16px;left:51%;top:24%;fill:#C9D4FF',
@@ -46,6 +46,7 @@ const shines = [
               </ol>
               <Ask />
               <div class="tabs">{steps.map((step, i) => <button type="button" data-go={i} aria-current={i === 0}>{step.tab}<span class="bar"></span></button>)}</div>
+              <p class="all">예약부터 재방문까지, 전부 앱 하나로</p>
             </div>
             <div class="scene">
               <div class="art" id="art">{steps.map((step, i) => <div class:list={['s', { on: i === 0 }]} data-step={i} data-art={step.art}></div>)}</div>
@@ -58,22 +59,24 @@ const shines = [
         <section class="part talk" id="talk" aria-labelledby="talk-title">
           <div class="wrap cols">
             <div class="copy">
-              <h2 id="talk-title">귀찮은 알림톡,<br />대신 보내 드려요</h2>
+              <h2 id="talk-title">귀찮은 알림톡,{' '}<br />대신 보내 드려요</h2>
               <div class="leads">{talks.map((talk, i) => <p class:list={['lead', { on: i === 0 }]} data-lead>{talk.lead}</p>)}</div>
               <div class="cases" role="group" aria-label="알림톡이 나가는 상황">
                 {talks.map((talk, i) => <button type="button" data-case={i} aria-current={i === 0}>{talk.tab}</button>)}
               </div>
               <div class="edit">
-                <p class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20z" /></svg>사장님이 원하시는 대로 문구를 수정할 수 있어요</p>
                 <div class="fields on" data-fields="visit">
-                <label for="f-address" class="pc">방문주소</label>
-                <input id="f-address" class="pc" value={sample.address} maxlength="120" autocomplete="off" />
-                <label for="f-prep">준비사항 (고객에게 가요)<small><span id="count">{sample.prep.length}</span>/200</small></label>
-                <input id="f-prep" value={sample.prep} maxlength="200" autocomplete="off" placeholder="주차 자리, 미리 치울 물건 등" />
+                  <p class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20z" /></svg>사장님이 원하시는 대로 문구를 수정할 수 있어요</p>
+                  <label for="f-prep">고객에게 보낼 준비사항<small><span id="count">{sample.prep.length}</span>/200</small></label>
+                  <input id="f-prep" value={sample.prep} maxlength="200" autocomplete="off" placeholder="주차 자리, 미리 치울 물건 등" />
                 </div>
                 <div class="fields" data-fields="cancel" inert>
-                  <label for="f-note">고객에게 전할 말<small><span id="count-note">{sample.note.length}</span>/200</small></label>
-                  <textarea id="f-note" maxlength="200" placeholder="취소하는 이유, 다시 잡을 날 등">{sample.note}</textarea>
+                  <p class="tip">따로 적을 것 없이 이대로 나가요</p>
+                  <p>일시와 서비스는 예약에서 그대로 가져와요.</p>
+                </div>
+                <div class="fields" data-fields="done" inert>
+                  <p class="tip">카톡은 상황에 맞게 골라 보내세요</p>
+                  <div class="chosen"><p><small>지금 고른 카톡</small><b id="picked-name">{asks[0].name}</b></p><button type="button" id="repick">다른 카톡 고르기</button></div>
                 </div>
               </div>
             </div>
@@ -85,10 +88,15 @@ const shines = [
             <div class="heads"><h2 id="pay-title">청소가 끝나면<br />버튼 한 번으로 끝</h2><h2>계산기로 하던 급여 계산<br />터치 한 번으로 끝</h2></div>
             <div class="after">
               <ol class="beats">{pays.map((pay, i) => <li><button type="button" data-beat={i} aria-current={i === 0}>{pay.text}</button></li>)}</ol>
-              <div class="card" id="pay-art">{['clean_work', 'booking', 'payroll'].map((art) => <div class="s" data-art={art}></div>)}</div>
+              <div class="card" id="pay-art">{pays.map((pay) => <div class="s" data-art={pay.art}></div>)}</div>
             </div>
           </div>
         </section>
+
+        <div class="turn" role="group" aria-label="장면 넘기기">
+          <button type="button" id="prev" aria-label="이전 장면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg></button>
+          <button type="button" id="next" aria-label="다음 장면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
+        </div>
       </div>
     </div>
 

@@ -7,7 +7,7 @@ import tabs from '../assets/tabs_sales.webp';
 import icon from '../assets/icon.webp';
 import Room from './Room.astro';
 import Talk from './Talk.astro';
-import { talks } from '../site';
+import { talks, asks } from '../site';
 
 const remind = '[맑은청소] 김서연님, 에어컨 청소를 받으신 지 1년이 됐어요.\n\n올해도 필요하시면 편하게 연락해 주세요.';
 const rows = [
@@ -29,8 +29,16 @@ const rows = [
 
     <div class="act" data-act="talk">
       <Room><ol class="thread" id="thread">
-        {talks.map((talk, i) => <li data-case={i}><span class="date">{talk.date}</span><Talk text={talk.text} live /></li>)}
+        {talks.map((talk, i) => <li data-case={i}><span class="date">{talk.date}</span><Talk text={talk.text || asks[0].text} live plain={!talk.text} /></li>)}
       </ol></Room>
+      <div class="choose" id="choose" inert>
+        <img src={calendar.src} alt="" width="660" height="1434" loading="lazy" />
+        <div class="dim"></div>
+        <div class="sheet" role="group" aria-labelledby="choose-title">
+          <strong id="choose-title">청소 완료!</strong><p>김서연 님에게 보낼 카톡을 골라 주세요</p>
+          {asks.map((ask, i) => <button type="button" class="opt" data-pick={i} data-text={ask.text} aria-pressed="false">{ask.name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></button>)}
+        </div>
+      </div>
     </div>
 
     <div class="act" data-act="pay" id="finish">

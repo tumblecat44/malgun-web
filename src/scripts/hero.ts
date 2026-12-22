@@ -28,6 +28,7 @@ export function hero(calm: boolean) {
     at = (next + boxes.length) % boxes.length;
     panes.forEach((el) => el.classList.toggle('on', Number(el.dataset.step) === at));
     buttons.forEach((b) => b.setAttribute('aria-current', String(Number(b.dataset.go) === at)));
+    buttons.forEach((b) => b.classList.toggle('passed', Number(b.dataset.go) < at));  // 지나온 줄은 파랗게 이어 둔다
     film.ready(boxes[at])?.then((f) => f.goToAndStop(0, true)).catch(() => {});
     play();
   }

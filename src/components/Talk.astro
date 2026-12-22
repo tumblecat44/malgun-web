@@ -1,19 +1,17 @@
 ---
-/** 카카오톡 말풍선 하나. {주소}, {준비}, {말}은 data-bind로 남겨 입력칸과 이어진다. */
+/** 카카오톡 말풍선 하나. {준비}는 data-bind로 남겨 입력칸과 이어진다. plain은 알림톡 머리글이 없는 일반 카톡. */
 import icon from '../assets/icon.webp';
 import { sample } from '../site';
-interface Props { text: string; live?: boolean }
-const { text, live = false } = Astro.props;
-const parts = text.split(/(\{주소\}|\{준비\}|\{말\})/);
+interface Props { text: string; live?: boolean; plain?: boolean }
+const { text, live = false, plain = false } = Astro.props;
+const parts = text.replace('{주소}', sample.address).split(/(\{준비\})/);
 ---
 <div class="ktrow">
   <img src={icon.src} alt="" width="72" height="72" />
   <div>
     <small>맑은예약</small>
-    <div class="balloon"><b>알림톡 도착</b><p>{parts.map((part) =>
-      part === '{주소}' ? <mark data-bind={live ? 'address' : undefined}>{sample.address}</mark>
-      : part === '{준비}' ? <mark data-bind={live ? 'prep' : undefined}>{sample.prep}</mark>
-      : part === '{말}' ? <mark data-bind={live ? 'note' : undefined}>{sample.note}</mark>
+    <div class="balloon">{!plain && <b>알림톡 도착</b>}<p id={plain && live ? 'picked' : undefined}>{parts.map((part) =>
+      part === '{준비}' ? <mark data-bind={live ? 'prep' : undefined}>{sample.prep}</mark>
       : part)}</p></div>
   </div>
 </div>

@@ -5,7 +5,6 @@ export function finish(calm: boolean, stage: HTMLElement) {
   const root = document.querySelector<HTMLElement>('#finish')!;
   const panes = [...root.querySelectorAll<HTMLElement>('[data-pay]')];
   const boxes = [...document.querySelectorAll<HTMLElement>('#pay-art [data-art]')];
-  const ARTS = ['clean_work', 'booking', 'booking', 'payroll'];
   let timers: number[] = [], showing: string | null = null;
 
   const pane = (name: string) => {
@@ -21,7 +20,9 @@ export function finish(calm: boolean, stage: HTMLElement) {
       const f = await film(box).catch(() => forget(box));
       if (!f) return;
       if (box.dataset.art !== showing) f.pause();
-      else calm ? f.goToAndStop(f.totalFrames - 25, true) : f.play();
+      else if (calm) f.goToAndStop(f.totalFrames - 25, true);
+      else if (name === 'done_tap') f.goToAndStop(0, true);  // 폰의 버튼과 같은 순간에 누르도록 기다린다
+      else f.play();
     });
   }
   function show(i: number) {
@@ -30,12 +31,13 @@ export function finish(calm: boolean, stage: HTMLElement) {
     const at = (ms: number, run: () => void) => (calm ? run() : void timers.push(window.setTimeout(run, ms)));
     root.classList.remove('open', 'sheeted', 'press', 'done');
     root.classList.toggle('noti', i > 0);
-    art(ARTS[i]);
+    art(boxes[i].dataset.art!);
     if (i === 3) return pane('roll');
     pane('lock');
     if (i !== 2) return;
     at(350, () => root.classList.add('open'));
     at(750, () => { pane('day'); root.classList.add('sheeted'); });
+    at(1320, () => film.ready(boxes[2])?.then((f) => { if (showing === 'done_tap' && !calm) f.play(); }).catch(() => {}));
     at(1750, () => root.classList.add('press'));
     at(2050, () => { root.classList.remove('sheeted', 'press'); });
     at(2300, () => root.classList.add('done'));

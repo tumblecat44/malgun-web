@@ -31,6 +31,9 @@ export function liquid(svg: SVGSVGElement) {
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   }
 
+  /** 주소창이 접혀 보이는 높이가 달라지면 끝나는 자리만 옮긴다. */
+  const stopAt = (stop: number) => { end = stop; };
+
   /** 가장자리 한 줄. 가운데(mid)가 먼저 움직이고 양끝이 따라와서 늘어진다. */
   function edge(from: number, to: number, f: Flow, delay: number, lag: number, mid: number, round: (c: number) => number) {
     const M = tall ? H : W, C = tall ? W : H;
@@ -70,5 +73,5 @@ export function liquid(svg: SVGSVGElement) {
     haloR.setAttribute('d', f.p > 0.3 ? band(L, haloRight) : '');
     blue.setAttribute('d', band(L, R));
   }
-  return { resize, draw };
+  return { resize, stopAt, draw };
 }
