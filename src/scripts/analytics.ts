@@ -6,11 +6,11 @@ window.dataLayer ||= [];
 function gtag(..._args: unknown[]) {
   window.dataLayer.push(arguments);  // gtag는 배열이 아니라 arguments 객체를 읽는다.
 }
-gtag('js', new Date());
 // 광고에 쓰지 않는다. 첫 전송부터 적용되도록 config보다 먼저 선언한다.
 gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
 gtag('set', 'allow_google_signals', false);
 gtag('set', 'allow_ad_personalization_signals', false);
+gtag('js', new Date());
 gtag('config', gaId, {
   cookie_expires: 60 * 60 * 24 * 425,  // 처리방침에 적은 14개월
 });
