@@ -58,7 +58,7 @@ header.cta .ask{visibility:visible;opacity:1;transition-delay:0s}
 .live .liquid{visibility:visible}.live :is(.first-halo,.first-blue){display:none}
 
 .part{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}
-.part :is(button,input,textarea,label){pointer-events:auto}
+.part :is(a,button,input,textarea,label){pointer-events:auto}
 .part[inert]{visibility:hidden}
 .talk,.pay{opacity:0}
 .cols{height:100%;padding:var(--header) 0 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
