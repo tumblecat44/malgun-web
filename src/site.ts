@@ -1,3 +1,6 @@
+/** GA4 속성 yeyagwang의 웹 스트림 '맑은예약 랜딩 사이트' 측정 ID */
+export const gaId = 'G-14L75TLDCD';
+
 export const site = {
   name: '맑은예약',
   title: '맑은예약 | 출장 청소 업체를 위한 예약 관리 앱',
