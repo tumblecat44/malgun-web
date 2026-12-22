@@ -7,9 +7,10 @@ import tabs from '../assets/tabs_sales.webp';
 import icon from '../assets/icon.webp';
 import Room from './Room.astro';
 import Talk from './Talk.astro';
+import Payroll from './Payroll.astro';
 import { talks, asks } from '../site';
 
-const remind = '[맑은청소] 김서연님, 에어컨 청소를 받으신 지 1년이 됐어요.\n\n올해도 필요하시면 편하게 연락해 주세요.';
+const remind = '[우리 업체] 황지민님, 에어컨 청소를 받으신 지 1년이 됐어요.\n\n올해도 필요하시면 편하게 연락해 주세요.';
 const rows = [
   { when: '09:00 · 에어컨 청소', name: '박지우', money: '90,000원', face: 73, staff: '김맑은' },
   { when: '13:00 · 이사 청소', name: '임수아', money: '250,000원', face: 73, staff: '김맑은' },
@@ -23,7 +24,7 @@ const rows = [
       <div class="s on" data-step="0"><img src={calendar.src} alt="맑은예약 월간 일정 화면" width="660" height="1434" fetchpriority="high" /></div>
       <div class="s" data-step="1"><Room><span class="date">{talks[0].date}</span><Talk text={talks[0].text} /></Room></div>
       <div class="s" data-step="2"><img src={week.src} alt="맑은예약 기사 주간 일정 화면" width="660" height="1434" loading="lazy" /></div>
-      <div class="s" data-step="3"><img src={payroll.src} alt="맑은예약 기사 급여 화면" width="660" height="1434" loading="lazy" /></div>
+      <div class="s" data-step="3"><Payroll /></div>
       <div class="s" data-step="4"><Room><span class="date">2027년 12월 22일</span><Talk text={remind} /></Room></div>
     </div>
 
@@ -35,7 +36,7 @@ const rows = [
         <img src={calendar.src} alt="" width="660" height="1434" loading="lazy" />
         <div class="dim"></div>
         <div class="sheet" role="group" aria-labelledby="choose-title">
-          <strong id="choose-title">청소 완료!</strong><p>김서연 님에게 보낼 카톡을 골라 주세요</p>
+          <strong id="choose-title">청소 완료!</strong><p>황지민 님에게 보낼 카톡을 골라 주세요</p>
           {asks.map((ask, i) => <button type="button" class="opt" data-pick={i} data-text={ask.text} aria-pressed="false">{ask.name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" /></svg></button>)}
         </div>
       </div>
@@ -44,13 +45,13 @@ const rows = [
     <div class="act" data-act="pay" id="finish">
       <div class="s on" data-pay="lock">
         <div class="lock">
-          <span>12월 21일 월요일</span><strong>7:00</strong>
+          <span>12월 21일 월요일</span><strong>19:00</strong>
           <div class="push"><img src={icon.src} alt="" width="72" height="72" /><div><b>매출 기입 필요<small>지금</small></b>12월 21일 17:30 · 서은우 · 예정 70,000원</div><span class="tap"></span></div>
         </div>
       </div>
       <div class="s" data-pay="day">
         <div class="day" id="day">
-          <span class="clock" aria-hidden="true">7:00</span>
+          <span class="clock" aria-hidden="true">19:00</span>
           <div class="day-top"><img src={icon.src} alt="" width="72" height="72" />내 매출<span><b>일</b>월</span></div>
           <div class="day-date">12월 21일 (월)</div>
           <div class="day-sum"><small>매출</small><div class="roll"><b>340,000원</b><b>410,000원</b></div></div>
@@ -70,11 +71,7 @@ const rows = [
           </div>
         </div>
       </div>
-      <div class="s" data-pay="roll"><img src={payroll.src} alt="맑은예약 12월 기사 급여 화면" width="660" height="1434" loading="lazy" />
-        <span class="paid-count" id="paid-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.500l2.700 2.700L16 9.500" /></svg>지급 <b>0</b>/4</span>
-        {[0, 1, 2, 3].map((i) => <span class="paid" style={`--i:${i}`} data-paid><b>지급함</b></span>)}
-        <span class="toast">김맑은님 지급 완료로 표시했어요.</span>
-      </div>
+      <div class="s" data-pay="roll"><Payroll /></div>
     </div>
 
     <span class="clock" aria-hidden="true">9:41</span><span class="island"></span><span class="home"></span>

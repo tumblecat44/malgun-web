@@ -1,4 +1,5 @@
 import { film, forget } from './film';
+import { payroll } from './payroll';
 
 /** 첫 화면: 5초마다 폰 화면과 그림이 함께 넘어간다. */
 export function hero(calm: boolean) {
@@ -9,7 +10,17 @@ export function hero(calm: boolean) {
   const panes = [...document.querySelectorAll<HTMLElement>('.stage [data-step]')];
   const boxes = [...root.querySelectorAll<HTMLElement>('[data-art]')];
   const holds = new Set<string>();
-  let at = 0, ready = false;
+  const PAY = 3, paid = payroll(panes.find((el) => el.closest('.phone') && Number(el.dataset.step) === PAY)!);
+  let at = 0, ready = false, timers: number[] = [];
+
+  // 정산 차례가 되면 기사 네 명에게 차례로 지급한다. 다른 단계로 가면 지급 전으로 돌려 둔다.
+  function payday() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    if (at === PAY && calm) return paid(4);
+    if (at === PAY) { paid(0); timers = [1, 2, 3, 4].map((n) => window.setTimeout(paid, 600 + n * 500, n)); }
+    else timers = [window.setTimeout(paid, 300, 0)];  // 사라지는 동안에는 그대로 둔다
+  }
 
   // 그림은 첫 화면이 다 그려진 뒤에 받는다. 다음 그림은 앞 그림이 도는 동안 미리 받는다.
   function play() {
@@ -29,6 +40,7 @@ export function hero(calm: boolean) {
     panes.forEach((el) => el.classList.toggle('on', Number(el.dataset.step) === at));
     buttons.forEach((b) => b.setAttribute('aria-current', String(Number(b.dataset.go) === at)));
     buttons.forEach((b) => b.classList.toggle('passed', Number(b.dataset.go) < at));  // 지나온 줄은 파랗게 이어 둔다
+    payday();
     film.ready(boxes[at])?.then((f) => f.goToAndStop(0, true)).catch(() => {});
     play();
   }

@@ -25,7 +25,6 @@ const shines = [
           <div class="wrap cols">
             <div class="copy">
               <h1>출장 청소 업체를 위한<br />예약 관리 앱{shines.slice(0, 2).map((style) => <svg class="shine" style={style} aria-hidden="true"><use href="#shine" /></svg>)}</h1>
-              <p class="all">예약부터 재방문까지, 전부 앱 하나로</p>
               <ol class="chapters">
                 {steps.map((step, i) => <li><button type="button" data-go={i} aria-current={i === 0}><em>{i + 1}</em><span class="track"><span class="bar"></span></span><strong>{step.tab}</strong></button></li>)}
               </ol>
@@ -34,7 +33,7 @@ const shines = [
             </div>
             <div class="scene">
               <div class="art" id="art">{steps.map((step, i) => <div class:list={['s', { on: i === 0 }]} data-step={i} data-art={step.art}></div>)}</div>
-              <div class="who">{steps.map((step, i) => <div class:list={['s', { on: i === 0 }]} data-step={i}><span>{step.who}</span></div>)}</div>
+              <div class="who">{steps.map((step, i) => <div class:list={['s', { on: i === 0 }]} data-step={i}><span>{step.title}</span></div>)}</div>
             </div>
           </div>
           <div class="paused" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg><span>멈춤 · 커서를 떼면 이어져요</span></div>
@@ -54,12 +53,12 @@ const shines = [
                   <input id="f-prep" value={sample.prep} maxlength="200" autocomplete="off" placeholder="주차 자리, 미리 치울 물건 등" />
                 </div>
                 <div class="fields" data-fields="cancel" inert>
-                  <p class="tip">따로 적을 것 없이 이대로 나가요</p>
-                  <p>일시와 서비스는 예약에서 그대로 가져와요.</p>
+                  <p class="tip">취소 카톡은 따로 적을 게 없어요</p>
+                  <p>날짜와 청소 종류는 앱이 알아서 채워요.</p>
                 </div>
                 <div class="fields" data-fields="done" inert>
-                  <p class="tip">카톡은 상황에 맞게 골라 보내세요</p>
-                  <div class="chosen"><p><small>지금 고른 카톡</small><b id="picked-name">{asks[0].name}</b></p><button type="button" id="repick">다른 카톡 고르기</button></div>
+                  <p class="tip">청소가 끝나면 보낼 카톡을 고르세요</p>
+                  <div class="chosen"><p><small>보낼 카톡</small><b id="picked-name">{asks[0].name}</b></p><button type="button" id="repick">다른 내용 고르기</button></div>
                 </div>
               </div>
             </div>
@@ -68,7 +67,7 @@ const shines = [
 
         <section class="part pay" id="pay" aria-labelledby="pay-title">
           <div class="copy">
-            <div class="heads"><h2 id="pay-title">청소가 끝나면<br />터치 한 번으로 끝</h2><h2>계산기로 하던 급여 계산<br />터치 한 번으로 끝</h2></div>
+            <div class="heads"><h2 id="pay-title">받은 청소비 정리도<br />터치 한 번으로 끝</h2><h2>계산기로 하던 급여 계산,<br />이제 앱이 해 줘요</h2></div>
             <div class="after">
               <ol class="beats">{pays.map((pay, i) => <li><button type="button" data-beat={i} aria-current={i === 0}>{pay.text}</button></li>)}</ol>
               <div class="card" id="pay-art">{pays.map((pay) => <div class="s" data-art={pay.art}></div>)}</div>

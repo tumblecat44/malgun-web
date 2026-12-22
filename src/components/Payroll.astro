@@ -1,0 +1,10 @@
+---
+/** 기사 급여 화면. '지급하기'를 앞에서부터 하나씩 '지급함'으로 바꿔 보여 준다(scripts/payroll.ts). */
+import payroll from '../assets/screen_payroll.webp';
+---
+<div class="payroll" data-payroll>
+  <img src={payroll.src} alt="맑은예약 12월 기사 급여 화면" width="660" height="1434" loading="lazy" />
+  <span class="paid-count"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12.500l2.700 2.700L16 9.500" /></svg>지급 <b>0</b>/4</span>
+  {[0, 1, 2, 3].map((i) => <span class="paid" style={`--i:${i}`} data-paid><b>지급함</b></span>)}
+  <span class="toast">김맑은님 지급 완료로 표시했어요.</span>
+</div>
