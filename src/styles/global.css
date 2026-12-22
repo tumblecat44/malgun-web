@@ -28,8 +28,8 @@ ol{list-style:none}
 .ask{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 30px;border-radius:var(--r-md);background:var(--kakao-header);color:var(--kakao-ink);font-weight:700;font-size:19px;white-space:nowrap}
 .ask svg{width:24px;height:24px;flex:none;fill:currentColor}
 .ask.small{min-height:48px;padding:0 18px;font-size:16px;gap:8px}.ask.small svg{width:20px;height:20px}
-.ask,.launcher,.tabs button,.chapters button,.cases button,.beats button,.chips button,.opt,#repick,.copy-id{transition:transform 260ms var(--back)}
-:is(.ask,.launcher,.tabs button,.chapters button,.cases button,.beats button,.chips button,.opt,#repick,.copy-id):active{transform:scale(.96);transition:transform 90ms var(--out)}
+.ask,.launcher,.tabs button,.chapters button,.cases button,.beats button,.chips button,.opt,#repick,.reach a{transition:transform 260ms var(--back)}
+:is(.ask,.launcher,.tabs button,.chapters button,.cases button,.beats button,.chips button,.opt,#repick,.reach a):active{transform:scale(.96);transition:transform 90ms var(--out)}
 
 /* 상단 바: 고정 화면 위에서는 투명하고, 지나면 검은 바가 된다 */
 header{position:fixed;inset:0 0 auto;z-index:5;transition:color 200ms var(--out),background 200ms var(--out)}
@@ -297,8 +297,8 @@ footer a:hover{color:#fff}
 @keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
 .reach{display:flex;flex-wrap:wrap;gap:8px}
 .reach a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:var(--r-md);background:var(--brand);color:#fff;font-weight:700;font-size:15px}
-.copy-id{min-height:48px;padding:0 18px;border-radius:var(--r-md);background:var(--kakao-header);color:var(--kakao-ink);font-weight:700;font-size:15px}
-.reach :is(a,button)+a{background:var(--brand-soft);color:var(--brand-ink)}
+.reach a+a{background:var(--brand-soft);color:var(--brand-ink)}
+.reach .open-chat{background:var(--kakao-header);color:var(--kakao-ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .chips button{min-height:48px;padding:0 15px;border-radius:999px;border:1.5px solid var(--brand);background:#fff;color:var(--brand-ink);font-weight:600;font-size:14px}
 .chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}

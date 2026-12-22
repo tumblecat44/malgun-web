@@ -9,10 +9,8 @@ export const site = {
   email: 'leegeh1213@gmail.com',
   phone: '010-9491-6725',
   legalDate: '2026년 12월 23일',
-  // 1:1 오픈채팅 주소(https://open.kakao.com/o/…). 넣으면 "도입 문의하기"가 바로 오픈채팅을 연다.
-  // 비어 있는 동안은 문의 채팅이 열리고, 카톡 아이디를 복사해 준다.
-  chatUrl: '',
-  kakaoId: 'leegeh1213',
+  // 1:1 오픈채팅 주소. "도입 문의하기"가 이 방을 연다.
+  chatUrl: 'https://open.kakao.com/o/sUxydz2i',
 };
 
 /** 첫 화면에서 5초마다 넘어가는 이야기 */

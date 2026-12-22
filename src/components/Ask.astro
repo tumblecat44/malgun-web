@@ -1,4 +1,5 @@
 ---
+import { site } from '../site';
 interface Props { small?: boolean }
 ---
-<button type="button" class:list={['ask', { small: Astro.props.small }]} data-ask><svg aria-hidden="true"><use href="#kakao" /></svg>도입 문의하기</button>
+<a href={site.chatUrl} target="_blank" rel="noopener" class:list={['ask', { small: Astro.props.small }]} data-ask><svg aria-hidden="true"><use href="#kakao" /></svg>도입 문의하기</a>

@@ -1,6 +1,6 @@
-/** 문의 채팅: 정해진 질문에는 바로 답하고, 나머지는 문자나 메일로 잇는다. */
+/** 문의 채팅: 정해진 질문에는 바로 답하고, 나머지는 오픈채팅, 문자, 메일로 잇는다. */
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector(s) as T;
-const { chatUrl, kakaoId, phone, email } = $('#dock').dataset;
+const { chatUrl = '', phone, email } = $('#dock').dataset;
 
 interface Answer { q: string; words: string[]; a: string; reach?: boolean }
 const FAQ: Record<string, Answer> = {
@@ -13,7 +13,7 @@ const FAQ: Record<string, Answer> = {
 };
 const log = $('#log'), chat = $('#chat'), input = $<HTMLInputElement>('#chat-input'), launcher = $('#launcher');
 const send = $<HTMLButtonElement>('#chat-form button');
-let opener: HTMLElement | null = null, busy = false;
+let busy = false;
 
 function add(className: string, text = '') {
   const node = document.createElement('div');
@@ -43,26 +43,14 @@ function reach(question: string) {
     ['메일 보내기', `mailto:${email}?subject=${encodeURIComponent('맑은예약 도입 문의')}&body=${body}`],
   ];
   if (matchMedia('(pointer:fine)').matches) ways.reverse();  // PC는 문자를 못 보내는 경우가 많다
-  if (chatUrl) ways.unshift(['오픈채팅 1:1로 편하게 물어보기', chatUrl]);
-  else if (kakaoId) box.append(copyId(kakaoId));
+  ways.unshift(['오픈채팅 1:1로 편하게 물어보기', chatUrl]);
   for (const [label, href] of ways) {
     const link = document.createElement('a');
     link.textContent = label;
     link.href = href;
+    if (href === chatUrl) Object.assign(link, { target: '_blank', rel: 'noopener', className: 'open-chat' });
     box.append(link);
   }
-}
-/** 카톡 아이디를 복사해 준다. 복사가 막힌 브라우저에서는 버튼에 적힌 아이디를 보고 옮기면 된다. */
-function copyId(id: string) {
-  const button = document.createElement('button'), label = `카톡 아이디 ${id} 복사`;
-  button.type = 'button';
-  button.className = 'copy-id';
-  button.textContent = label;
-  button.onclick = async () => {
-    button.textContent = await navigator.clipboard.writeText(id).then(() => '복사했어요', () => `직접 적어 주세요: ${id}`);
-    setTimeout(() => (button.textContent = label), 2400);
-  };
-  return button;
 }
 const sync = () => { send.disabled = busy || !input.value.trim(); };
 function ask(text: string, key?: string) {
@@ -77,28 +65,21 @@ function ask(text: string, key?: string) {
   setTimeout(() => {
     typing.remove();
     const item = key ? FAQ[key] : undefined;
-    add('say', item ? item.a : '이 질문은 직접 답해 드릴게요. 아래 버튼을 누르면 적으신 내용이 그대로 담겨요.');
+    add('say', item ? item.a : '이 질문은 직접 답해 드릴게요. 편한 방법으로 물어보세요. 문자와 메일에는 적으신 내용이 그대로 담겨요.');
     if (!item || item.reach) reach(item ? '맑은예약을 도입하고 싶어요.' : text);
     chips(key);
     busy = false;
     sync();
   }, 600);
 }
-function toggle(open: boolean, from?: HTMLElement) {
+function toggle(open: boolean) {
   chat.hidden = !open;
   launcher.setAttribute('aria-expanded', String(open));
   dispatchEvent(new CustomEvent('chat', { detail: open }));
-  if (!open) return void opener?.focus({ preventScroll: true });
-  opener = from ?? launcher;
+  if (!open) return launcher.focus({ preventScroll: true });
   if (!log.children.length) {
     add('say', '안녕하세요, 맑은예약이에요. 무엇이 궁금하세요?');
     chips();
-  }
-  if (from?.matches('[data-ask]') && !log.querySelector('.reach')) {
-    log.querySelector('.chips')?.remove();
-    add('say', '카톡으로 편하게 물어보세요. 아이디를 복사해서 카톡 친구 추가의 ID 검색에 붙여 넣으면 돼요.');
-    reach('맑은예약을 도입하고 싶어요.');
-    chips('human');
   }
   // 폰에서는 키보드가 바로 올라오지 않게 한다.
   (matchMedia('(pointer:fine)').matches ? input : $('#chat-close')).focus();
@@ -112,9 +93,6 @@ $<HTMLFormElement>('#chat-form').onsubmit = (e) => {
   input.value = '';
   ask(text);
 };
-document.querySelectorAll<HTMLElement>('[data-ask]').forEach((button) => {
-  button.onclick = () => (chatUrl ? void window.open(chatUrl, '_blank', 'noopener') : toggle(true, button));
-});
-launcher.onclick = () => toggle(chat.hidden, launcher);
+launcher.onclick = () => toggle(chat.hidden);
 $('#chat-close').onclick = () => toggle(false);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !chat.hidden) toggle(false); });
