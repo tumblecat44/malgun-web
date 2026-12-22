@@ -4,7 +4,7 @@ import Phone from '../components/Phone.astro';
 import Ask from '../components/Ask.astro';
 import Chat from '../components/Chat.astro';
 import icon from '../assets/icon.webp';
-import { site, steps, talks, pays, sample } from '../site';
+import { site, steps, talks, pays, sample, features } from '../site';
 
 const shines = [
   'width:30px;left:47%;top:16%;fill:#B7C6FF', 'width:16px;left:51%;top:24%;fill:#C9D4FF',
@@ -20,16 +20,13 @@ const shines = [
   <header id="header">
     <div class="wrap">
       <a class="logo" href="#top"><img src={icon.src} alt="" width="36" height="36" />맑은예약</a>
-      <nav aria-label="주요 기능"><a href="#alimtalk">알림톡</a><a href="#payroll">매출 정산</a></nav>
+      <nav aria-label="메뉴"><a href="#features"><span class="pc">지원하는&nbsp;</span>기능</a><a href="#company"><span class="pc">개발&nbsp;</span>회사</a><a href="#pricing">요금제</a></nav>
       <Ask small />
     </div>
   </header>
 
   <main id="top">
     <div class="story" id="story">
-      <span class="mark" id="alimtalk" style="--at:1.05"></span>
-      <span class="mark" id="payroll" style="--at:4.68"></span>
-
       <div class="stage" id="stage" data-act="hero" data-case="0">
         <div class="first-halo"></div><div class="first-blue"></div>
         <svg class="liquid" id="liquid" aria-hidden="true">
@@ -62,14 +59,15 @@ const shines = [
           <div class="wrap cols">
             <div class="copy">
               <h2 id="talk-title">귀찮은 알림톡,<br />대신 보내 드려요</h2>
-              <p class="lead">적은 그대로 고객 카톡에 들어갑니다.</p>
+              <div class="leads">{talks.map((talk, i) => <p class:list={['lead', { on: i === 0 }]} data-lead>{talk.lead}</p>)}</div>
               <div class="cases" role="group" aria-label="알림톡이 나가는 상황">
                 {talks.map((talk, i) => <button type="button" data-case={i} aria-current={i === 0}>{talk.tab}</button>)}
               </div>
               <div class="edit">
+                <p class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19 4 20z" /></svg>사장님이 원하시는 대로 문구를 수정할 수 있어요</p>
                 <div class="fields on" data-fields="visit">
-                <label for="f-address">방문주소</label>
-                <input id="f-address" value={sample.address} maxlength="120" autocomplete="off" />
+                <label for="f-address" class="pc">방문주소</label>
+                <input id="f-address" class="pc" value={sample.address} maxlength="120" autocomplete="off" />
                 <label for="f-prep">준비사항 (고객에게 가요)<small><span id="count">{sample.prep.length}</span>/200</small></label>
                 <input id="f-prep" value={sample.prep} maxlength="200" autocomplete="off" placeholder="주차 자리, 미리 치울 물건 등" />
                 </div>
@@ -84,19 +82,51 @@ const shines = [
 
         <section class="part pay" id="pay" aria-labelledby="pay-title">
           <div class="copy">
-            <h2 id="pay-title">청소가 끝나면<br />버튼 한 번으로 끝</h2>
+            <div class="heads"><h2 id="pay-title">청소가 끝나면<br />버튼 한 번으로 끝</h2><h2>계산기로 하던 급여 계산<br />터치 한 번으로 끝</h2></div>
             <div class="after">
               <ol class="beats">{pays.map((pay, i) => <li><button type="button" data-beat={i} aria-current={i === 0}>{pay.text}</button></li>)}</ol>
-              <div class="card" id="pay-art">{['clean_work', 'booking', 'settle'].map((art) => <div class="s" data-art={art}></div>)}</div>
+              <div class="card" id="pay-art">{['clean_work', 'booking', 'payroll'].map((art) => <div class="s" data-art={art}></div>)}</div>
             </div>
           </div>
         </section>
       </div>
     </div>
 
+    <div class="more">
+      <section class="wrap" id="features">
+        <h2>지원하는 기능</h2>
+        <div class="grid">
+          {features.map((item) => (
+            <article><h3>{item.title}</h3><ul>{item.points.map((point) => <li>{point}</li>)}</ul><div class="pic" data-show={item.art} data-art={item.art}></div></article>
+          ))}
+        </div>
+      </section>
+      <section class="wrap row" id="company">
+        <h2>개발 회사</h2>
+        <div>
+          <p class="big">{site.company}</p>
+          <p>맑은예약을 만들고 운영하는 회사입니다.</p>
+          <dl>
+            <dt>대표</dt><dd>{site.owner}</dd>
+            <dt>사업자등록번호</dt><dd>{site.businessNumber}</dd>
+            <dt>주소</dt><dd>{site.address}</dd>
+            <dt>연락처</dt><dd><a href={`tel:${site.phone}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          </dl>
+        </div>
+      </section>
+      <section class="wrap row" id="pricing">
+        <h2>요금제</h2>
+        <div>
+          <p class="big">요금은 직접 안내해 드려요</p>
+          <p>궁금한 점은 편하게 물어보세요.</p>
+          <Ask />
+        </div>
+      </section>
+    </div>
+
     <section class="final">
       <div class="wrap">
-        <h2>제대로 만들겠습니다.<br />연락해 주세요.</h2>
+        <h2>이제 맑은예약으로<br />편하게 일하세요</h2>
         <Ask />
       </div>
     </section>
@@ -113,5 +143,6 @@ const shines = [
   <script>
     import '../scripts/story';
     import '../scripts/chat';
+    import '../scripts/features';
   </script>
 </Base>

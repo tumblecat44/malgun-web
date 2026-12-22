@@ -11,8 +11,8 @@ import { talks } from '../site';
 
 const remind = '[맑은청소] 김서연님, 에어컨 청소를 받으신 지 1년이 됐어요.\n\n올해도 필요하시면 편하게 연락해 주세요.';
 const rows = [
-  { when: '09:00 · 에어컨 청소', name: '박지우', money: '90,000원', face: 40.65, staff: '이수진' },
-  { when: '13:00 · 이사 청소', name: '임수아', money: '250,000원', face: 51.45, staff: '박준호' },
+  { when: '09:00 · 에어컨 청소', name: '박지우', money: '90,000원', face: 73, staff: '김맑은' },
+  { when: '13:00 · 이사 청소', name: '임수아', money: '250,000원', face: 73, staff: '김맑은' },
   { when: '17:30 · 에어컨 청소', name: '서은우', money: '70,000원', face: 73, staff: '김맑은' },
 ];
 ---
@@ -43,7 +43,7 @@ const rows = [
       <div class="s" data-pay="day">
         <div class="day" id="day">
           <span class="clock" aria-hidden="true">7:00</span>
-          <div class="day-top"><img src={icon.src} alt="" width="72" height="72" />전체 매출<span><b>일</b>월</span></div>
+          <div class="day-top"><img src={icon.src} alt="" width="72" height="72" />내 매출<span><b>일</b>월</span></div>
           <div class="day-date">12월 21일 (월)</div>
           <div class="day-sum"><small>매출</small><div class="roll"><b>340,000원</b><b>410,000원</b></div></div>
           {rows.map((row, i) => (

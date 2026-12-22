@@ -2,6 +2,7 @@
 export function talk(calm: boolean) {
   const thread = document.querySelector<HTMLElement>('#thread')!;
   const messages = [...thread.children] as HTMLElement[];
+  const leads = [...document.querySelectorAll<HTMLElement>('[data-lead]')];
   const panels = [...document.querySelectorAll<HTMLElement>('[data-fields]')];
   const fields = [
     { name: 'address', panel: 'visit', count: '' },
@@ -47,7 +48,7 @@ export function talk(calm: boolean) {
   function demo(panel: string) {
     if (calm || played.has(panel)) return;
     played.add(panel);
-    typing = fields.filter((f) => f.panel === panel);
+    typing = fields.filter((f) => f.panel === panel && f.input.offsetParent);  // 폰에서는 주소 칸이 없다
     typing.forEach((f) => write(f, ''));
     const queue = typing.flatMap((f) => [...f.sample].map((_, i) => ({ f, text: f.sample.slice(0, i + 1) })));
     const next = () => {
@@ -63,6 +64,7 @@ export function talk(calm: boolean) {
     at = i;
     const panel = i === messages.length - 1 ? 'cancel' : 'visit';
     messages.forEach((el, n) => el.classList.toggle('on', n <= i));
+    leads.forEach((el, n) => el.classList.toggle('on', n === i));
     if (typing.length && typing[0].panel !== panel) settle();
     panels.forEach((el) => {
       el.classList.toggle('on', el.dataset.fields === panel);

@@ -82,6 +82,7 @@ function render() {
     const i = Math.max(0, PAY.findLastIndex((start) => y >= start));
     if (i !== beatAt) {
       beatAt = i;
+      parts.pay.classList.toggle('roll-on', i === beats.length - 1);
       mark(beats, i);
       beats.forEach((el, n) => el.classList.toggle('passed', n < i));
       work.show(i);

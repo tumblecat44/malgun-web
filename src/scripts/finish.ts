@@ -5,7 +5,7 @@ export function finish(calm: boolean, stage: HTMLElement) {
   const root = document.querySelector<HTMLElement>('#finish')!;
   const panes = [...root.querySelectorAll<HTMLElement>('[data-pay]')];
   const boxes = [...document.querySelectorAll<HTMLElement>('#pay-art [data-art]')];
-  const ARTS = ['clean_work', 'booking', 'booking', 'settle'];
+  const ARTS = ['clean_work', 'booking', 'booking', 'payroll'];
   let timers: number[] = [], showing: string | null = null;
 
   const pane = (name: string) => {
