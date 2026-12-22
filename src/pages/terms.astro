@@ -1,7 +1,5 @@
 ---
-import LegalDocument from '../components/LegalDocument.astro';
+import LegalText from '../components/LegalText.astro';
 import { terms } from '../content/legal';
-import { site } from '../content/site';
 ---
-
-<LegalDocument title="이용약관" path="/terms" effectiveDate={site.termsEffectiveDate} sections={terms} />
+<LegalText title="이용약관" sections={terms} />

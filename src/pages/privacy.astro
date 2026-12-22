@@ -1,7 +1,5 @@
 ---
-import LegalDocument from '../components/LegalDocument.astro';
+import LegalText from '../components/LegalText.astro';
 import { privacy } from '../content/legal';
-import { site } from '../content/site';
 ---
-
-<LegalDocument title="개인정보 처리방침" path="/privacy" effectiveDate={site.privacyEffectiveDate} sections={privacy} />
+<LegalText title="개인정보 처리방침" sections={privacy} />

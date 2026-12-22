@@ -1,4 +1,4 @@
-import { site } from './site';
+import { site } from '../site';
 
 /** 앱 서버(malgun-v2 server/src/legal-pages.ts)의 약관·처리방침과 같은 내용이다. 한쪽을 고치면 다른 쪽도 고친다. */
 export type LegalSectionData = {
@@ -8,7 +8,7 @@ export type LegalSectionData = {
   table?: { head: string[]; rows: string[][] };
 };
 
-const OPERATOR = `${site.companyName} (대표 ${site.representative})`;
+const OPERATOR = `${site.company} (대표 ${site.owner})`;
 const CONTACT = site.email;
 
 export const terms: LegalSectionData[] = [

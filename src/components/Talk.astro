@@ -1,0 +1,19 @@
+---
+/** 카카오톡 말풍선 하나. {주소}, {준비}, {말}은 data-bind로 남겨 입력칸과 이어진다. */
+import icon from '../assets/icon.webp';
+import { sample } from '../site';
+interface Props { text: string; live?: boolean }
+const { text, live = false } = Astro.props;
+const parts = text.split(/(\{주소\}|\{준비\}|\{말\})/);
+---
+<div class="ktrow">
+  <img src={icon.src} alt="" width="72" height="72" />
+  <div>
+    <small>맑은예약</small>
+    <div class="balloon"><b>알림톡 도착</b><p>{parts.map((part) =>
+      part === '{주소}' ? <mark data-bind={live ? 'address' : undefined}>{sample.address}</mark>
+      : part === '{준비}' ? <mark data-bind={live ? 'prep' : undefined}>{sample.prep}</mark>
+      : part === '{말}' ? <mark data-bind={live ? 'note' : undefined}>{sample.note}</mark>
+      : part)}</p></div>
+  </div>
+</div>

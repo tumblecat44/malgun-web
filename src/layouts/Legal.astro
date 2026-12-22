@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+import icon from '../assets/icon.webp';
+import { site } from '../site';
+interface Props { title: string; description?: string }
+const { title, description = `${site.name} ${title}. 운영: ${site.company}.` } = Astro.props;
+---
+<Base title={`${title} | ${site.name}`} description={description} plain>
+  <div class="doc-top"><div class="doc"><a class="logo" href="/"><img src={icon.src} alt="" width="32" height="32" />{site.name}</a></div></div>
+  <main class="doc"><slot /></main>
+  <footer><div class="doc">
+    <a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a><a href="/delete-account/">계정 삭제 요청</a>
+    <p>{site.company} · 대표 {site.owner} · 사업자등록번호 {site.businessNumber}<br />{site.address}<br />{site.phone} · {site.email}</p>
+  </div></footer>
+</Base>
