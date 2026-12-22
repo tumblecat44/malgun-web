@@ -5,7 +5,7 @@ import Ask from '../components/Ask.astro';
 import { steps, talks, pays, sample, asks } from '../site';
 
 const shines = [
-  'width:30px;left:47%;top:16%;fill:#B7C6FF', 'width:16px;left:51%;top:24%;fill:#C9D4FF',
+  'width:30px;left:calc(100% + 10px);top:-6px;fill:#B7C6FF', 'width:16px;left:calc(100% + 46px);top:38px;fill:#C9D4FF',  // 제목 오른쪽 끝에 붙는다
   'width:20px;right:4%;top:14%;fill:#fff', 'width:14px;right:9%;top:64%;fill:#DCE3FF',
 ];
 ---
@@ -21,16 +21,16 @@ const shines = [
         <div class="phone-at" id="phone-at"><Phone /></div>
 
         <section class="part hero auto" id="hero">
-          {shines.map((style) => <svg class="shine" style={style} aria-hidden="true"><use href="#shine" /></svg>)}
+          {shines.slice(2).map((style) => <svg class="shine" style={style} aria-hidden="true"><use href="#shine" /></svg>)}
           <div class="wrap cols">
             <div class="copy">
-              <h1>출장 청소 업체를 위한<br />예약 관리 앱</h1>
-              <ol class="chapters">
-                {steps.map((step, i) => <li><button type="button" data-go={i} aria-current={i === 0}><em>0{i + 1}</em><strong>{step.title}</strong><span class="d">{step.desc}</span><span class="bar"></span></button></li>)}
-              </ol>
-              <Ask />
-              <div class="tabs">{steps.map((step, i) => <button type="button" data-go={i} aria-current={i === 0}>{step.tab}<span class="bar"></span></button>)}</div>
+              <h1>출장 청소 업체를 위한<br />예약 관리 앱{shines.slice(0, 2).map((style) => <svg class="shine" style={style} aria-hidden="true"><use href="#shine" /></svg>)}</h1>
               <p class="all">예약부터 재방문까지, 전부 앱 하나로</p>
+              <ol class="chapters">
+                {steps.map((step, i) => <li><button type="button" data-go={i} aria-current={i === 0}><em>{i + 1}</em><span class="track"><span class="bar"></span></span><strong>{step.tab}</strong></button></li>)}
+              </ol>
+              <div class="saying">{steps.map((step, i) => <div class:list={['s', { on: i === 0 }]} data-step={i}><p>{step.title}</p><p>{step.desc}</p></div>)}</div>
+              <Ask />
             </div>
             <div class="scene">
               <div class="art" id="art">{steps.map((step, i) => <div class:list={['s', { on: i === 0 }]} data-step={i} data-art={step.art}></div>)}</div>

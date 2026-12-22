@@ -15,11 +15,11 @@ export const site = {
 
 /** 첫 화면에서 5초마다 넘어가는 이야기 */
 export const steps = [
-  { tab: '예약', title: '전화 받으면서 바로 예약하고', desc: '시간과 고객, 담당 기사만 고르면 끝', art: 'booking', who: '일정을 한눈에 편하게 보세요' },
-  { tab: '알림톡', title: '고객에게 알림톡이 가고', desc: '확정 안내가 바로 갑니다', art: 'customer_confirm', who: '예약이 확정되면 알림톡을 보내 줘요' },
-  { tab: '청소', title: '현장에서는 청소만 하면', desc: '방문 전날 안내도 알아서 갑니다', art: 'clean_work', who: '이번 주 갈 곳이 바로 보여요' },
-  { tab: '정산', title: '매출 정산까지 끝나고', desc: '계산기 없이 기사별 급여까지 나옵니다', art: 'payroll', who: '기사 급여까지 알아서 계산해 줘요' },
-  { tab: '재방문', title: '1년 뒤 고객이 다시 찾습니다', desc: '다시 청소할 때를 챙겨 줍니다', art: 'customer_remind', who: '고객에게 자동으로 리마인드해 줘요' },
+  { tab: '예약', title: '예약은 앱에 한 번만 적으세요', desc: '고객과 시간, 담당 기사만 고르면 됩니다', art: 'booking', who: '일정을 한눈에 편하게 보세요' },
+  { tab: '알림톡', title: '고객 안내는 앱이 보내 드려요', desc: '예약이 확정되면 알림톡이 바로 갑니다', art: 'customer_confirm', who: '예약이 확정되면 알림톡을 보내 줘요' },
+  { tab: '청소', title: '현장에서는 청소만 하세요', desc: '방문 전날 안내도 알아서 나갑니다', art: 'clean_work', who: '이번 주 갈 곳이 바로 보여요' },
+  { tab: '정산', title: '정산은 이미 끝나 있어요', desc: '계산기 없이 기사별 급여까지 나옵니다', art: 'payroll', who: '기사 급여까지 알아서 계산해 줘요' },
+  { tab: '재방문', title: '1년 뒤 고객이 다시 찾아요', desc: '다시 청소할 때가 되면 고객에게 알려 줍니다', art: 'customer_remind', who: '고객에게 자동으로 리마인드해 줘요' },
 ];
 
 export const sample = { address: '대구 남구 대명동 103동 302호', prep: '에어컨 아래 물건을 치워 주세요' };
