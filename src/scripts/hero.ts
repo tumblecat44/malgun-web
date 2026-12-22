@@ -5,7 +5,6 @@ import { payroll } from './payroll';
 export function hero(calm: boolean) {
   const root = document.querySelector<HTMLElement>('#hero')!;
   const phone = document.querySelector<HTMLElement>('#phone')!;
-  const note = root.querySelector('.paused span')!;
   const buttons = [...root.querySelectorAll<HTMLElement>('[data-go]')];
   const panes = [...document.querySelectorAll<HTMLElement>('.stage [data-step]')];
   const boxes = [...root.querySelectorAll<HTMLElement>('[data-art]')];
@@ -48,7 +47,6 @@ export function hero(calm: boolean) {
     if (holds.has(why) === on) return;
     on ? holds.add(why) : holds.delete(why);
     root.classList.toggle('hold', holds.size > 0);
-    root.classList.toggle('peek', !calm && !holds.has('away') && (holds.has('mouse') || holds.has('press')));
     if (why === 'away' || why === 'tab') play();
   }
 
@@ -56,23 +54,17 @@ export function hero(calm: boolean) {
   root.addEventListener('animationend', (e) => { if ((e.target as Element).matches('.bar')) go(at + 1); });
   buttons.forEach((b) => (b.onclick = () => go(Number(b.dataset.go))));
 
-  // 마우스는 올리면, 손가락은 누르고 있으면, 키보드는 단계에 머무르면 멈춘다. 옆으로 밀면 단계가 넘어간다.
+  // 폰을 옆으로 밀면 단계가 넘어간다.
   let from: number | null = null;
-  phone.onpointerenter = (e) => { if (e.pointerType === 'mouse') { note.textContent = '멈춤 · 커서를 떼면 이어져요'; hold('mouse', true); } };
-  phone.onpointerleave = () => hold('mouse', false);
-  phone.onpointerdown = (e) => {
-    if (holds.has('away')) return;
-    from = e.clientX;
-    if (e.pointerType !== 'mouse') { note.textContent = '멈춤 · 손을 떼면 이어져요'; hold('press', true); }
-  };
+  phone.onpointerdown = (e) => { if (!holds.has('away')) from = e.clientX; };
   addEventListener('pointerup', (e) => {
-    hold('press', false);
     if (from === null) return;
     const moved = e.clientX - from;
     from = null;
     if (Math.abs(moved) > 40) go(at + (moved < 0 ? 1 : -1));
   });
-  addEventListener('pointercancel', () => { from = null; hold('press', false); });
+  addEventListener('pointercancel', () => { from = null; });
+  // 키보드로 단계에 머무는 동안, 다른 탭을 보거나 채팅을 연 동안에는 넘기지 않는다.
   root.addEventListener('focusin', (e) => hold('focus', (e.target as Element).matches('[data-go]:focus-visible')));
   root.addEventListener('focusout', () => hold('focus', false));
   document.addEventListener('visibilitychange', () => hold('tab', document.hidden));

@@ -90,9 +90,6 @@ header.cta .ask{visibility:visible;opacity:1;transition-delay:0s}
 .who{display:none}
 .who>*{grid-area:1/1}
 .who span{display:inline-block;background:#fff;color:var(--brand-ink);font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(20,32,100,.18);white-space:nowrap}
-.paused{position:absolute;left:var(--px,78%);bottom:40px;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(15,19,35,.9);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(8px);transition:opacity 180ms var(--out),transform 180ms var(--out)}
-.paused svg{width:14px;height:14px;fill:currentColor}
-.peek .paused{opacity:1;transform:none}
 
 @media (min-width:861px) and (max-width:1180px){.chapters{max-width:calc(100% - 72px)}.chapters strong{font-size:15px}}  /* 그림 위 이름표와 닿지 않게 */
 
@@ -334,7 +331,6 @@ footer a:hover{color:#fff}
   .art{left:6px;bottom:auto;top:calc(var(--sh) - 216px);width:150px;height:206px}
   .who{position:absolute;display:grid;justify-items:center;left:0;width:100%;top:calc(var(--ht) - 48px)}  /* PC에서는 단계 아래 설명(.saying)이 같은 말을 한다 */
   .phone-at{left:calc(50% + 52px);top:calc(var(--ht) + var(--hh)/2);transform:scale(tan(atan2(var(--hh),var(--ph)*1.022 + 6px)))}
-  .paused{left:50%;bottom:auto;top:calc(var(--sh) - 120px)}
   .turn{display:contents}
   .turn button{position:absolute;z-index:2;top:0;right:max(6px,(50% - var(--ph)*.24 - 48px)/2);width:48px;height:48px;background:#fff;box-shadow:0 6px 18px rgba(20,30,90,.22)}
   .turn #prev{right:auto;left:max(6px,(50% - var(--ph)*.24 - 48px)/2)}
