@@ -125,7 +125,6 @@ function render() {
   header.classList.toggle('light', p > 0.72);
   header.classList.toggle('cta', s > 0.35);
   header.classList.toggle('solid', now > bottom - H + 4);
-  document.body.classList.toggle('past', now > bottom - H * 0.6);
 }
 
 /** 스크롤 값을 용수철로 따라가 출렁이게 한다. 멈추면 루프도 끝난다. */

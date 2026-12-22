@@ -359,9 +359,7 @@ footer a:hover{color:#fff}
   .sheet-page{font-size:17px}.sheet-page dl{grid-template-columns:1fr;gap:2px;margin-top:24px;padding-top:24px}.sheet-page dd{margin-bottom:12px}.sheet-page dd a{min-height:48px;align-items:center}
   .pay .copy{max-width:520px}
   .final .ask,.sheet-page .ask{width:100%}
-  .dock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));transition:opacity 180ms var(--out),visibility 0s 180ms}
-  body:has(.stage):not(.past) .dock{opacity:0;visibility:hidden}  /* 고정 화면에서는 폰을 가리지 않게 */
-  .past .dock{transition-delay:0s}
+  .dock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
   .chat{inset:auto 0 0;width:auto;height:min(640px,88dvh);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
 @media (max-width:374px){.cases button{padding:0 4px;font-size:13px}}
