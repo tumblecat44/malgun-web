@@ -2,8 +2,10 @@
 import '../styles/global.css';
 import { site } from '../site';
 
+import fonts from '../styles/fonts.css?raw';
 interface Props { title?: string; description?: string; plain?: boolean }
 const { title = site.title, description = site.description, plain = false } = Astro.props;
+const fontVersion = fonts.match(/\?v=(\w+)/)![1];
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/og.png', Astro.site).href;
 const jsonLd = {
@@ -26,8 +28,8 @@ const jsonLd = {
     <link rel="canonical" href={url} />
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="apple-touch-icon" href="/icon.png" />
-    {!plain && <link rel="preload" as="font" type="font/woff2" href="/fonts/display-800.woff2" crossorigin />}
-    {!plain && <link rel="preload" as="font" type="font/woff2" href="/fonts/text-700.woff2" crossorigin />}
+    {!plain && <link rel="preload" as="font" type="font/woff2" href={`/fonts/display-800.woff2?v=${fontVersion}`} crossorigin />}
+    {!plain && <link rel="preload" as="font" type="font/woff2" href={`/fonts/text-700.woff2?v=${fontVersion}`} crossorigin />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:site_name" content={site.name} />
