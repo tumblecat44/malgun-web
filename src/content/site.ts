@@ -10,8 +10,8 @@ export const site = {
   email: 'leegeh1213@gmail.com',
   phone: '010-9491-6725',
   privacyOfficer: '이건희',
-  privacyEffectiveDate: '2026-05-12',
-  termsEffectiveDate: '2026-04-21',
+  privacyEffectiveDate: '2026년 12월 23일',
+  termsEffectiveDate: '2026년 12월 23일',
 } as const;
 
 export const landing = {
